@@ -32,7 +32,7 @@ docker compose exec redis redis-cli FLUSHALL
 | Variável | Padrão | Uso |
 |---|---|---|
 | `GEMINI_API_KEY` | — | Obrigatória para `/api/chat` (sem ela: 503) |
-| `GEMINI_MODEL` | `gemini-2.5-flash` | Modelo usado |
+| `GEMINI_MODEL` | `gemini-3.5-flash` | Modelo usado |
 | `GEMINI_THINKING_BUDGET` | `1024` | Tokens de raciocínio (0 desliga; -1 dinâmico) |
 | `MAX_TOOL_ROUNDS` | `5` | Rodadas de *function calling* por pergunta |
 | `HISTORY_MAX_ITEMS` | `6` | Mensagens de histórico enviadas ao modelo |
@@ -86,7 +86,8 @@ Para atualizar depois: `git pull && sudo ./setup-ec2.sh` (é idempotente).
 | Sintoma | O que verificar |
 |---|---|
 | `/api/chat` responde 503 | `GEMINI_API_KEY` ausente ou inválida no `.env`; depois rode `docker compose up -d` |
-| 429 em sequência | Rate limit do Nginx (10 req/min por IP) ou cota da API Gemini |
+| 429 em sequência | Rate limit do Nginx (10 req/min por IP) ou cota diária da API Gemini (20 requisições por dia por modelo e por projeto no plano gratuito; renova às 05:00 em Brasília) |
+| 502 com `404` no log do backend | O `gemini-2.5-flash` não aceita chaves de projetos novos. Use `GEMINI_MODEL=gemini-3.5-flash` no `.env` e rode `docker compose up -d` |
 | Build falha por falta de memória | Confirme que o swap foi criado (`swapon --show`) |
 | Backend não sobe | `docker compose logs --tail=100 backend nginx` |
 | Interface sem estilo | O frontend carrega Tailwind por CDN; verifique a internet |

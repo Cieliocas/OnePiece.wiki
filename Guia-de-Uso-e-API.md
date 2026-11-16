@@ -2,7 +2,7 @@
 
 ## Pela interface web
 
-1. Acesse `http://<IP-PUBLICO-DA-EC2>/`.
+1. Acesse `http://18.221.248.8/`.
 2. Escolha no topo **"Onde você está no anime?"** (obrigatório; a escolha fica salva no navegador).
 3. Digite uma pergunta ou clique em uma sugestão.
 4. Cada aba do navegador é um usuário independente, com seu próprio histórico.
@@ -12,7 +12,7 @@
 ### `POST /api/chat`
 
 ```bash
-curl -s http://<IP-PUBLICO-DA-EC2>/api/chat \
+curl -s http://18.221.248.8/api/chat \
   -H 'Content-Type: application/json' \
   -d '{
         "message": "Quem é o Zoro e qual a recompensa dele?",
@@ -69,7 +69,7 @@ Todos os erros voltam como `{ "detail": "..." }`.
 |---|---|
 | `413` | Corpo da requisição maior que 16 KB (barrado no Nginx) |
 | `422` | Validação falhou (mensagem vazia ou longa demais, arco inválido) |
-| `429` | Rate limit do Nginx (10 req/min por IP) ou cota da API Gemini |
+| `429` | Rate limit do Nginx (10 req/min por IP) ou cota diária da API Gemini (20 requisições por dia no plano gratuito) |
 | `502` | Serviço de IA (Gemini) indisponível |
 | `503` | `GEMINI_API_KEY` ausente ou inválida |
 

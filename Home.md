@@ -6,7 +6,7 @@ Projeto da **2ª Avaliação (1º Protótipo)** de **Tópicos em Computação Ap
 
 ## O que o sistema faz
 
-- Responde perguntas sobre One Piece com o LLM **Google Gemini 2.5 Flash**.
+- Responde perguntas sobre One Piece com o LLM **Google Gemini 3.5 Flash**.
 - Busca dados reais (personagens, recompensas, Akuma no Mi, navios, ilhas, tripulações) na **onepieceapi.com** via *Function Calling*.
 - Mostra **cards visuais** com retrato, recompensa, fruta e afiliação.
 - Usa **cache Redis** (TTL de 1 hora) para reduzir latência e chamadas externas.

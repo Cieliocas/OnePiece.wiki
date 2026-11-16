@@ -60,7 +60,7 @@ Na última rodada de ferramentas, o backend desliga o *function calling* (`mode=
 
 | Escolha | Motivo |
 |---|---|
-| Gemini 2.5 Flash | Baixa latência e custo, cota gratuita, *Function Calling* nativo e controle do orçamento de raciocínio (`thinking_budget`) |
+| Gemini 3.5 Flash | Baixa latência e custo, cota gratuita, *Function Calling* nativo e controle do orçamento de raciocínio (`thinking_budget`) |
 | SDK `google-genai` | SDK oficial, com cliente assíncrono e suporte direto a *tools*; dispensa camadas extras |
 | FastAPI + Uvicorn | `async/await` nativo, validação com Pydantic e Swagger automático |
 | Function Calling + API externa | Dados reais reduzem alucinações e permitem os cards |
